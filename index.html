@@ -144,5 +144,21 @@
       if (!reduce) raf = requestAnimationFrame(draw);
     })();
   </script>
+  <script>
+    /* Hidden app entry. Type the passphrase anywhere on the page to open the
+       app. There is deliberately NO visible button: a casual visitor won't
+       trigger it, so the scale-to-zero app isn't woken (and billed) by accident.
+       To change the word or the target, edit the two constants below. */
+    (() => {
+      const PASS = 'launch';
+      const APP_URL = 'https://app.risktailor.com/';
+      let buf = '';
+      addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+        buf = (buf + e.key.toLowerCase()).slice(-PASS.length);
+        if (buf === PASS) location.href = APP_URL;
+      });
+    })();
+  </script>
 </body>
 </html>
